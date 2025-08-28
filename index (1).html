@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Problem Solver</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 text-gray-900 min-h-screen flex flex-col items-center justify-center p-6">
+  <h1 class="text-4xl font-bold mb-6">🧠 Problem Solver</h1>
+
+  <div class="w-full max-w-2xl bg-white rounded-2xl shadow-lg p-6">
+    <textarea id="problemInput" placeholder="Write your problem here..." class="w-full p-3 border rounded-lg mb-4 focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+    <button id="solveBtn" class="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700">Solve</button>
+
+    <div id="solutions" class="mt-6 hidden">
+      <h2 class="text-2xl font-semibold mb-4">✅ Possible Solutions:</h2>
+      <ul id="solutionList" class="list-disc pl-6 space-y-2"></ul>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("solveBtn").addEventListener("click", () => {
+      const problem = document.getElementById("problemInput").value.trim();
+      const solutionBox = document.getElementById("solutions");
+      const list = document.getElementById("solutionList");
+
+      list.innerHTML = "";
+      if (problem === "") {
+        alert("Please write a problem first!");
+        return;
+      }
+
+      solutionBox.classList.remove("hidden");
+
+      // Simple mock AI-like solutions
+      const ideas = [
+        "Break the problem into smaller steps.",
+        "Do research online or ask an expert.",
+        "Try solving with available resources.",
+        "Think of alternative approaches.",
+        "Take a short break and re-think."
+      ];
+
+      ideas.forEach((idea) => {
+        const li = document.createElement("li");
+        li.textContent = idea;
+        list.appendChild(li);
+      });
+    });
+  </script>
+</body>
+</html>
